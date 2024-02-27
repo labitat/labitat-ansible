@@ -1,43 +1,12 @@
 ---
-- name: Create s zone
-  template:
-    dest: '/etc/named/s.zone'
-    src: s.zone.j2
-    owner: root
-    group: named
-    mode: 0644
-  notify:
-  - restart named
-
-- name: Create dhcp zone
-  template:
-    dest: '/var/named/dynamic/dhcp.zone'
-    src: dhcp.zone.j2
-    owner: named
-    group: named
-    mode: 0644
-    force: no
-  notify:
-  - restart named
-
-- name: Create ipv4 reverse dns zone
-  template:
-    dest: '/var/named/dynamic/ipv4.rev.zone'
-    src: ipv4.rev.zone.j2
-    owner: named
-    group: named
-    mode: 0644
-    force: no
-  notify:
-  - restart named
-
 - name: Configure named
-  template:
+  copy:
     dest: '/etc/named.conf'
-    src: named.conf.j2
+    src: named.conf
     owner: root
     group: named
-    mode: 0640
+    mode: 0644
+    validate: /usr/bin/named-checkconf %s
   notify:
   - restart named
 

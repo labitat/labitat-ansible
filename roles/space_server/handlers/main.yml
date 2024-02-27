@@ -17,9 +17,9 @@
     stdin: 'configure soft'
   when: not chroot
 
-- name: restart dhcpd
+- name: restart dnsmasq
   systemd:
-    name: dhcpd.service
+    name: dnsmasq.service
     state: restarted
   when: not chroot
 

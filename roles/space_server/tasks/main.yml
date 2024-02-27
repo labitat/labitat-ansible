@@ -69,8 +69,8 @@
   tags: chrony
 - import_tasks: bird.yml
   tags: bird
-- import_tasks: dhcpd.yml
-  tags: dhcpd
+- import_tasks: dnsmasq.yml
+  tags: dnsmasq
 - import_tasks: radius.yml
   tags: radius
   when: radius_passwords is defined

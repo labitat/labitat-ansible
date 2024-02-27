@@ -1,0 +1,26 @@
+---
+- name: Configure dnsmasq
+  template:
+    dest: '/etc/dnsmasq.conf'
+    src: dnsmasq.conf.j2
+    owner: root
+    group: root
+    mode: 0644
+    validate: /usr/sbin/dnsmasq --test --conf-file=%s
+  notify:
+  - restart dnsmasq
+
+- name: Enable dnsmasq service
+  systemd:
+    name: dnsmasq.service
+    enabled: yes
+    masked: no
+    state: started
+  when: not chroot
+- name: '- when in chroot'
+  command: systemctl enable dnsmasq.service
+  args:
+    creates: '/etc/systemd/system/multi-user.target.wants/dnsmasq.service'
+  when: chroot
+
+# vim: set ts=2 sw=2 et:

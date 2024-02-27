@@ -7,11 +7,12 @@ ARP=yes
 [Network]
 DHCP=no
 IPv6AcceptRA=no
+#LinkLocalAddressing=no
 # systemd-networkd thinks link is degraded
 # unless it has an ipv4 address :(
 Address=10.42.5.1/24
 #Address=2a00:fbe4:1ab:f::1/64
-Address=fe80::1/64
+#Address=fe80::1/64
 IPForward=ipv6
 LLMNR=yes
 MulticastDNS=yes

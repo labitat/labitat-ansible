@@ -1,12 +1,12 @@
 client ap1 {
-	ipaddr = {{ local_hosts['ap1'].ipv4[0] }}
+	ipaddr = {{ local_hosts['ap1'].ip4 }}
 	netmask = 32
 	secret = {{ radius_passwords.ap1 }}
 	nas_type = other
 }
 
 client ap2 {
-	ipaddr = {{ local_hosts['ap2'].ipv4[0] }}
+	ipaddr = {{ local_hosts['ap2'].ip4 }}
 	netmask = 32
 	secret = {{ radius_passwords.ap2 }}
 	nas_type = other

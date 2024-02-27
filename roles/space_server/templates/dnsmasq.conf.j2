@@ -1,0 +1,156 @@
+user=dnsmasq
+group=dnsmasq
+pid-file=/run/dnsmasq.pid
+enable-dbus
+
+#listen-address=127.0.0.1
+port=5053
+# disable DNS caching
+#port=0
+interface=lan10
+interface=lan11
+interface=lan12
+interface=lan13
+#bind-interfaces
+
+conf-dir=/etc/dnsmasq.d,.rpmnew,.rpmsave,.rpmorig
+
+log-dhcp
+log-queries
+log-async
+
+# don't forward DNS queries to servers in /etc/resolv.conf
+no-resolv
+# don't read /etc/hosts
+no-hosts
+# don't poll /etc/resolv.conf or other files for changes
+no-poll
+
+dhcp-authoritative
+dhcp-rapid-commit
+dhcp-lease-max=300
+#dhcp-leasefile=/var/lib/dnsmasq/dnsmasq.leases
+dhcp-range=tag:lan10,10.42.0.50,10.42.0.200,1h
+dhcp-range=tag:lan11,10.42.1.50,10.42.1.200,1h
+dhcp-range=tag:lan12,10.42.2.50,10.42.2.200,1h
+dhcp-range=tag:lan13,10.42.3.50,10.42.3.200,1h
+
+dhcp-option=tag:lan10,option:router,10.42.0.1
+dhcp-option=tag:lan11,option:router,10.42.1.1
+dhcp-option=tag:lan12,option:router,10.42.2.1
+dhcp-option=tag:lan13,option:router,10.42.3.1
+
+dhcp-option=option:dns-server,45.145.93.0
+dhcp-option=option:ntp-server,45.145.93.0
+dhcp-option=option:posix-timezone,CET-1CEST,M3.5.0,M10.5.0/3
+dhcp-option=option:tzdb-timezone,Europe/Copenhagen
+
+#dhcp-option=tag:lan10,option:domain-search,s
+#dhcp-option=tag:lan11,option:domain-search,s,dhcp
+#dhcp-option=tag:lan12,option:domain-search,s,dhcp
+
+# don't tell users on free wifi about their .dhcp name
+dhcp-option=tag:lan13,option:domain-name
+
+dhcp-boot=tag:lan11,pxelinux.0,10.42.1.1
+dhcp-boot=tag:lan12,pxelinux.0,10.42.2.1
+
+# Send an empty WPAD option. This may be REQUIRED to get windows 7 to behave.
+#dhcp-option=252,"\n"
+
+# Send options to PXELinux. Note that we need to send the options even
+# though they don't appear in the parameter request list, so we need
+# to use dhcp-option-force here.
+# See http://syslinux.zytor.com/pxe.php#special for details.
+# Magic number - needed before anything else is recognised
+#dhcp-option-force=208,f1:00:74:7e
+# Configuration file name
+#dhcp-option-force=209,configs/common
+# Path prefix
+#dhcp-option-force=210,/tftpboot/pxelinux/files/
+# Reboot time. (Note 'i' to send 32-bit value)
+#dhcp-option-force=211,30i
+
+dhcp-range=tag:lan11,2a00:fbe4:1ab:b::50,2a00:fbe4:1ab:b::ff,64,1h
+dhcp-range=tag:lan12,2a00:fbe4:1ab:c::50,2a00:fbe4:1ab:c::ff,64,1h
+#ra-param=lan12,mtu:off,0,9000
+dhcp-range=tag:lan13,2a00:fbe4:1ab:d::50,2a00:fbe4:1ab:d::ff,64,1h
+
+dhcp-option=option6:dns-server,[2a00:fbe4:1ab::]
+dhcp-option=option6:ntp-server,[2a00:fbe4:1ab::]
+dhcp-option=option6:posix-timezone,CET-1CEST,M3.5.0,M10.5.0/3
+dhcp-option=option6:tzdb-timezone,Europe/Copenhagen
+
+#dhcp-option=tag:lan10,option6:domain-search,s
+#dhcp-option=tag:lan11,option6:domain-search,s,dhcp
+#dhcp-option=tag:lan12,option6:domain-search,s,dhcp
+
+# Set the domain for dnsmasq. this is optional, but if it is set, it
+# does the following things.
+# 1) Allows DHCP hosts to have fully qualified domain names, as long
+#     as the domain part matches this setting.
+# 2) Sets the "domain" DHCP option thereby potentially setting the
+#    domain of all systems configured by DHCP
+# 3) Provides the domain part for "expand-hosts"
+domain=dnsmasq
+domain=dhcp,10.42.1.50,10.42.1.200
+domain=dhcp,10.42.2.50,10.42.2.200
+domain=dhcp,10.42.3.50,10.42.3.200
+domain=dhcp,2a00:fbe4:1ab:b::/64
+domain=dhcp,2a00:fbe4:1ab:c::/64
+domain=dhcp,2a00:fbe4:1ab:d::/64
+local=/dnsmasq/
+local=/dhcp/
+local=/s/
+local=/42.10.in-addr.arpa/
+local=/b.a.1.0.2.6.2.4.1.0.a.2.ip6.arpa/
+dhcp-fqdn
+domain-needed # never forward plain names (without a dot or domain part)
+#bogus-priv # never forward addresses in the non-routed address spaces.
+#cache-size=150
+#no-negcache
+local-ttl=600
+dhcp-ttl=5
+
+#auth-server=space.labitat.dk,45.145.93.0,[2a00:fbe4:1ab::]
+#auth-soa=2019045118,esmil.labitat.dk,5,5,1209600
+#auth-zone=dhcp,10.42.0.0/16
+#auth-zone=s
+#auth-zone=dnsmasq
+#auth-zone=42.10.in-addr.arpa
+#auth-ttl=5
+#auth-peer=127.0.0.1
+
+# Enable dnsmasq's built-in TFTP server
+#enable-tftp
+
+# Set the root directory for files available via FTP.
+#tftp-root=/var/ftpd
+
+# Do not abort if the tftp-root is unavailable
+#tftp-no-fail
+
+# Make the TFTP server more secure: with this set, only files owned by
+# the user dnsmasq is running as will be send over the net.
+#tftp-secure
+
+# This option stops dnsmasq from negotiating a larger blocksize for TFTP
+# transfers. It will slow things down, but may rescue some broken TFTP
+# clients.
+#tftp-no-blocksize
+{% for name, info in local_hosts.items() %}
+
+{% if 'description' in info %}
+# {{ info.description }}
+{% endif %}
+{% if 'mac' in info and 'ip4' in info %}
+{% if 'filename' in info %}
+dhcp-host={{ info.mac }},set:s-{{ name }},{{ info.ip4 }},{{ name }}
+dhcp-option=tag:s-{{ name }},option:bootfile-name,{{ info.filename }}
+{% else %}
+dhcp-host={{ info.mac }},{{ info.ip4 }},{{ name }}
+{% endif %}
+domain=s,{{ info.ip4 }}
+{% endif %}
+host-record={{ name }}.s,{{ info.get('ip4', '') }},{{ info.get('ip6', '') }}
+{% endfor %}
