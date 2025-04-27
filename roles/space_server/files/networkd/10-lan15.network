@@ -10,7 +10,7 @@ IPv6AcceptRA=no
 # systemd-networkd thinks link is degraded
 # unless it has an ipv4 address :(
 Address=10.42.5.1/24
-#Address=2a01:4262:1ab:f::1/64
+#Address=2a00:fbe4:1ab:f::1/64
 Address=fe80::1/64
 IPForward=ipv6
 LLMNR=yes
@@ -20,17 +20,17 @@ EmitLLDP=yes
 IPv6SendRA=yes
 
 [Route]
-Destination=2a01:4262:1ab:f::/64
-PreferredSource=2a01:4262:1ab::
+Destination=2a00:fbe4:1ab:f::/64
+PreferredSource=2a00:fbe4:1ab::
 
 [IPv6SendRA]
 RouterLifetimeSec=9000
 RouterPreference=medium
 EmitDNS=yes
-DNS=2a01:4262:1ab::
+DNS=2a00:fbe4:1ab::
 DNSLifetimeSec=14400
 
 [IPv6Prefix]
-Prefix=2a01:4262:1ab:f::/64
+Prefix=2a00:fbe4:1ab:f::/64
 ValidLifetimeSec=86400
 PreferredLifetimeSec=14400

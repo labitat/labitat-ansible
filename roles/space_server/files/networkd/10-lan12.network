@@ -8,6 +8,7 @@ ARP=yes
 DHCP=no
 IPv6AcceptRA=no
 Address=10.42.2.1/24
+#Address=2a00:fbe4:1ab:c::1/64
 #Address=2a01:4262:1ab:c::1/64
 Address=fe80::1/64
 IPForward=yes
@@ -18,6 +19,10 @@ EmitLLDP=yes
 IPv6SendRA=yes
 
 [Route]
+Destination=2a00:fbe4:1ab:c::/64
+PreferredSource=2a00:fbe4:1ab::
+
+[Route]
 Destination=2a01:4262:1ab:c::/64
 PreferredSource=2a01:4262:1ab::
 
@@ -25,10 +30,10 @@ PreferredSource=2a01:4262:1ab::
 RouterLifetimeSec=9000
 RouterPreference=medium
 EmitDNS=yes
-DNS=2a01:4262:1ab::
+DNS=2a00:fbe4:1ab::
 DNSLifetimeSec=14400
 
 [IPv6Prefix]
-Prefix=2a01:4262:1ab:c::/64
+Prefix=2a00:fbe4:1ab:c::/64
 ValidLifetimeSec=86400
 PreferredLifetimeSec=14400
