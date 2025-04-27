@@ -23,7 +23,7 @@
     'publish.publish-hinfo': 'yes'
     'publish.publish-workstation': 'no'
     'publish.publish-domain': 'yes'
-    'publish.publish-dns-servers': '185.38.175.0,2a01:4262:1ab::'
+    'publish.publish-dns-servers': '45.145.93.0,2a00:fbe4:1ab::'
     'publish.publish-resolv-conf-dns-servers': 'no'
     'reflector.enable-reflector': 'yes'
   notify:
