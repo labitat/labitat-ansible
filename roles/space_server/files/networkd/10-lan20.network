@@ -31,6 +31,10 @@ Gateway=2a01:4262:1ab:20::5
 Destination=2a01:4262:1ab::db/128
 Gateway=2a01:4262:1ab:20::6
 
+[Route]
+Destination=2a00:fbe4:1ab::db/128
+Gateway=2a00:fbe4:1ab:20::6
+
 ##
 ## Labicolo
 ##
@@ -40,7 +44,15 @@ Gateway=2a01:4262:1ab:20::6
 Destination=2a01:4262:1ab:1100::/60
 Gateway=2a01:4262:1ab:20::75
 
+[Route]
+Destination=2a00:fbe4:1ab:1100::/60
+Gateway=2a00:fbe4:1ab:20::75
+
 # Esmil /60
 [Route]
 Destination=2a01:4262:1ab:1110::/60
 Gateway=2a01:4262:1ab:20::79
+
+[Route]
+Destination=2a00:fbe4:1ab:1110::/60
+Gateway=2a00:fbe4:1ab:20::79
