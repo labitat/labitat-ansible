@@ -11,26 +11,22 @@ options {
 	listen-on port 53 {
 		127.0.0.1;
 		45.145.93.0;
-		185.38.175.0;
 	};
 	listen-on-v6 port 53 {
 		::1;
 		2a00:fbe4:1ab::;
-		2a01:4262:1ab::;
 	};
 	allow-query {
 		127.0.0.1;
 		45.145.93.0/24;
-		185.38.175.0/24;
 		10.42.0.0/16;
 		::1;
 		2a00:fbe4:1ab::/48;
-		2a01:4262:1ab::/48;
 	};
-	dns64 2a01:4262:1ab:0:0:f::/96 {
-		clients { 2a01:4262:1ab:f::/64; };
+	dns64 2a00:fbe4:1ab:0:0:f::/96 {
+		clients { 2a00:fbe4:1ab:f::/64; };
 		exclude {
-			2a01:4262:1ab:0:0:f::/96;
+			2a00:fbe4:1ab:0:0:f::/96;
 			::ffff:0:0/96;
 		};
 	};
@@ -84,10 +80,10 @@ acl local {
 	10.42.1.0/24; // member wired
 	10.42.2.0/24; // member wireless
 	::1;
-	2a01:4262:1ab:a::/64; // infrastructure
-	2a01:4262:1ab:b::/64; // member wired
-	2a01:4262:1ab:c::/64; // member wireless
-	2a01:4262:1ab:f::/64; // member nat64
+	2a00:fbe4:1ab:a::/64; // infrastructure
+	2a00:fbe4:1ab:b::/64; // member wired
+	2a00:fbe4:1ab:c::/64; // member wireless
+	2a00:fbe4:1ab:f::/64; // member nat64
 };
 {% if ddns_secret is defined %}
 
