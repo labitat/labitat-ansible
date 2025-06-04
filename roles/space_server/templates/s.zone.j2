@@ -4,10 +4,10 @@ s.              600    IN   NS      space.labitat.dk.
 s.              600    IN   A       {{ local_hosts['space'].ipv4[0] }}
 s.              600    IN   AAAA    {{ local_hosts['space'].ipv6[0] }}
 
-labitrack.s.    600    IN   A     185.38.175.70
-labitrack.s.    600    IN   AAAA  2a01:4262:1ab::cafe
-track.s.        600    IN   A     185.38.175.70
-track.s.        600    IN   AAAA  2a01:4262:1ab::cafe
+labitrack.s.    600    IN   A     45.145.93.70
+labitrack.s.    600    IN   AAAA  2a00:fbe4:1ab::cafe
+track.s.        600    IN   A     45.145.93.70
+track.s.        600    IN   AAAA  2a00:fbe4:1ab::cafe
 {% for name, info in local_hosts.items() %}
 {% if 'ipv4' in info or 'ipv6' in info %}
 
