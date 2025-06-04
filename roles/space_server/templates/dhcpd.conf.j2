@@ -57,8 +57,8 @@ subnet 10.42.0.0 netmask 255.255.255.0 {
 	server-identifier 10.42.0.1;
 	range 10.42.0.50 10.42.0.250;
 	option routers 10.42.0.1;
-	option domain-name-servers 185.38.175.0;
-	option ntp-servers 185.38.175.0;
+	option domain-name-servers 45.145.93.0;
+	option ntp-servers 45.145.93.0;
 	ddns-updates off;
 
 	deny bootp;
@@ -72,8 +72,8 @@ subnet 10.42.1.0 netmask 255.255.255.0 {
 	server-identifier 10.42.1.1;
 	range dynamic-bootp 10.42.1.50 10.42.1.250;
 	option routers 10.42.1.1;
-	option domain-name-servers 185.38.175.0;
-	option ntp-servers 185.38.175.0;
+	option domain-name-servers 45.145.93.0;
+	option ntp-servers 45.145.93.0;
 	next-server 10.42.1.1;
 	filename "pxelinux.0";
 
@@ -95,8 +95,8 @@ subnet 10.42.2.0 netmask 255.255.255.0 {
 	server-identifier 10.42.2.1;
 	range dynamic-bootp 10.42.2.50 10.42.2.250;
 	option routers 10.42.2.1;
-	option domain-name-servers 185.38.175.0;
-	option ntp-servers 185.38.175.0;
+	option domain-name-servers 45.145.93.0;
+	option ntp-servers 45.145.93.0;
 	next-server 10.42.2.1;
 	filename "pxelinux.0";
 
@@ -118,8 +118,8 @@ subnet 10.42.3.0 netmask 255.255.255.0 {
 	server-identifier 10.42.3.1;
 	range dynamic-bootp 10.42.3.50 10.42.3.250;
 	option routers 10.42.3.1;
-	option domain-name-servers 185.38.175.0;
-	option ntp-servers 185.38.175.0;
+	option domain-name-servers 45.145.93.0;
+	option ntp-servers 45.145.93.0;
 
 	if exists host-name and option host-name ~= "^[0-9A-Za-z-]*$" {
 		ddns-hostname = option host-name;
@@ -139,8 +139,8 @@ subnet 10.42.3.0 netmask 255.255.255.0 {
 #	server-identifier 10.42.4.1;
 #	range dynamic-bootp 10.42.4.50 10.42.4.250;
 #	option routers 10.42.4.1;
-#	option domain-name-servers 185.38.175.0;
-#	option ntp-servers 185.38.175.0;
+#	option domain-name-servers 45.145.93.0;
+#	option ntp-servers 45.145.93.0;
 #
 #	if exists host-name and option host-name ~= "^[0-9A-Za-z-]*$" {
 #		ddns-hostname = option host-name;
