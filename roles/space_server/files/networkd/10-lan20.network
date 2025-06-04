@@ -9,9 +9,7 @@ DHCP=no
 IPv6AcceptRA=no
 LinkLocalAddressing=no
 Address=45.145.93.65/27
-Address=185.38.175.65/27
 Address=2a00:fbe4:1ab:20::1/64
-Address=2a01:4262:1ab:20::1/64
 Address=fe80::1/64
 IPForward=yes
 LLMNR=no
@@ -24,14 +22,6 @@ EmitLLDP=no
 ##
 
 [Route]
-Destination=2a01:4262:1ab::cafe/128
-Gateway=2a01:4262:1ab:20::5
-
-[Route]
-Destination=2a01:4262:1ab::db/128
-Gateway=2a01:4262:1ab:20::6
-
-[Route]
 Destination=2a00:fbe4:1ab::db/128
 Gateway=2a00:fbe4:1ab:20::6
 
@@ -41,18 +31,10 @@ Gateway=2a00:fbe4:1ab:20::6
 
 # Asbjorn /60
 [Route]
-Destination=2a01:4262:1ab:1100::/60
-Gateway=2a01:4262:1ab:20::75
-
-[Route]
 Destination=2a00:fbe4:1ab:1100::/60
 Gateway=2a00:fbe4:1ab:20::75
 
 # Esmil /60
-[Route]
-Destination=2a01:4262:1ab:1110::/60
-Gateway=2a01:4262:1ab:20::79
-
 [Route]
 Destination=2a00:fbe4:1ab:1110::/60
 Gateway=2a00:fbe4:1ab:20::79

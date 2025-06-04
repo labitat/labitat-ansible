@@ -9,7 +9,6 @@ DHCP=no
 IPv6AcceptRA=no
 Address=10.42.1.1/24
 #Address=2a00:fbe4:1ab:b::1/64
-#Address=2a01:4262:1ab:b::1/64
 Address=fe80::1/64
 IPForward=yes
 LLMNR=yes
@@ -21,10 +20,7 @@ IPv6SendRA=yes
 [Route]
 Destination=2a00:fbe4:1ab:b::/64
 PreferredSource=2a00:fbe4:1ab::
-
-[Route]
-Destination=2a01:4262:1ab:b::/64
-PreferredSource=2a01:4262:1ab::
+Protocol=kernel
 
 [IPv6SendRA]
 RouterLifetimeSec=9000
