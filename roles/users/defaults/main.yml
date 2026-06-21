@@ -62,6 +62,12 @@ userdata:
     authorized_keys:
     - 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDHfHWPDbb/DdFgsWHoz5DK3A0Wo/U1ACYsH2IvRNfnSAk8U7VUerjnBCg2GbJbrKj0JzxxeG5FLS4GqifqQ+vEXQvMYB8j22nf6g0Cr35xcuR35bdVVWDc8V+w4R8n64QE41OS8Ty+oMqerwyggu+m8KHPXuvg5d4weV3GIKhBjScECnKCCXEMsAwzCDnn6F0UCXAKHpSKB/KW0q+Q0r+1jBQxtS2g11CqtGczxzg2RbGag3LJ593n/2X/tgKGBC4GUc/0Sz2ZkjjTScJRHeLhqxKz8fOHedpcyALJeqAO6Oht1NNu8Nl4is9M5/HM1vhufddGUxObE3MahxSTSBSMmIYgExItPms1v3ZvgRC/KtBabmzdAwomM+6Lmgm8wq0RJAGU8nOvh/Mr12UInSy8WRzBKJcKpSI5VBkmYis3+FwM8/0xL0znS9cJyixpQHBNgiwGg/v2idOEuwF5KUCixOx+rL7kMXjAnlNt0G7tzzVex4WIVAIrOZVq6WfHwAGLPRT0GC/Q8W2BAx+tbhnYNoq70AjDUX7ilMJmdwFkwy8A+WvWMNK3YyOqGw1gooPmPGub/AgN+3IcRCY0zH7xYyvzpAOslpOKiMleGe8wg5mxzfF2zhOZDYguYTrq3rcbcJAtvRmSv0nTiEPLvrltZl6qVRJOxjayTiJGrYjUJQ== oliver@seagull'
 
+  'svenne':
+    name: 'Svenne Krap'
+    uid: 2009
+    authorized_keys:
+    - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILAoMMGQ1271etDpi4g/18AV2kmv8xzsK6Kkf0kXuTIT svenne@krap.dk'
+
   'semi':
     name: 'Troels Bang Jensen'
     uid: 2010
