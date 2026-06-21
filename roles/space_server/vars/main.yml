@@ -57,6 +57,7 @@ users:
   'riiiis': sudo
   'knielsen': sudo
   'k2OS': true
+  'svenne': true
   'semi': true
   'signout': sudo
   'hafnium': sudo
