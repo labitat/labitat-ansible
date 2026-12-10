@@ -132,6 +132,11 @@ table ip filter {
 		iif $tor_if ip saddr $tor_net4 ip daddr != $local_net4 accept
 		oif $tor_if ip daddr $tor_net4 ip saddr != $local_net4 accept
 
+		# HACK while figuring out a good fix - asbjorn 2024-12-03
+		# avoid dropping - multi-homed traffic with indirect flows
+		iif $colo_if ip saddr 194.165.56.0/24 ip daddr != $local_net4 accept
+		oif $colo_if ip daddr 194.165.56.0/24 ip saddr != $local_net4 accept
+
 		ct state established,related accept
 		ct state invalid drop
 
@@ -228,6 +233,11 @@ table ip6 filter {
 		# handle tor traffic - before ct
 		iif $tor_if ip6 saddr $tor_net6 ip6 daddr != $local_net6 accept
 		oif $tor_if ip6 daddr $tor_net6 ip6 saddr != $local_net6 accept
+
+		# HACK while figuring out a good fix - asbjorn 2024-12-03
+		# avoid dropping - multi-homed traffic with indirect flows
+		iif $colo_if ip6 saddr 2a10:2a80::/29 ip6 daddr != $local_net6 accept
+		oif $colo_if ip6 daddr 2a10:2a80::/29 ip6 saddr != $local_net6 accept
 
 		ct state established,related accept
 		ct state invalid drop
