@@ -13,7 +13,7 @@
     'server.browse-domains': ''
     'server.use-ipv4': 'yes'
     'server.use-ipv6': 'yes'
-    'server.allow-interfaces': 'lan11,lan12,lan14'
+    'server.allow-interfaces': 'lo,lan11,lan12,lan14'
     'server.enable-dbus': 'yes'
     'server.disallow-other-stacks': 'yes'
     'wide-area.enable-wide-area': 'yes'
