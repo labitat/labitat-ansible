@@ -194,6 +194,9 @@ table ip6 filter {
 		# bgp
 		iif $colo_if tcp dport bgp accept
 
+		# dhcpv6
+		udp sport 546 udp dport 547 iif != $ext_if counter accept
+
 		# tftp
 		iif $wire_if ip6 saddr $wire_net6 udp dport 69 accept
 
